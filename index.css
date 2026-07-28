@@ -61,9 +61,12 @@ nav {
 }
 
 .portrait {
-  width: 300px;
+  max-width: 300px;
   border-radius: var(--border-radius);
   flex-shrink: 0;
+  float: right;            
+  margin: 0 0 15px 15px;  
+
 }
 
 .about-me-container {
@@ -75,7 +78,9 @@ nav {
 }
 
 .record-image {
-  width: 50%;
+  max-width: 300px;
+  float: right;            
+  margin: 0 0 15px 15px; 
 }
 
 .record-title h3 {
