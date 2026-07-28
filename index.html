@@ -1,9 +1,85 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>komovsky</title>
+    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./all.min.css" />
+  </head>
+  <body>
+    <nav>
+      <h2 id="logo">komovsky</h2>
+      <ul class="navigation-items">
+        <li class="navigation-item"><a href="#about-me">About Me</a></li>
+        <li class="navigation-item"><a href="#records">Records</a></li>
+        <li class="navigation-item"><a href="#lives">Lives</a></li>
+        <li class="navigation-item"><a href="#mixes">Mixes</a></li>
+        <li class="navigation-item"><a href='/contact'>Contact</a></li>
+      </ul>
+    </nav>
 
-<body>
-  <h1>Kirill Evstratenko</h1>
-  <p>Welcome to my website!</p>
-  <img src="https://content.codecademy.com/articles/github-pages-via-web-app/happy-ice-cream.gif" />
-</body>
+    <main>
+      <section id="about-me">
+        <div class="about-me-container">
+          <div class="about-me-text-container">
+            <h2>About Me</h2>
+            <p>
+              about
+            </p>
+            <p>
+              me
+            </p>
+            p>
+              Fun fact! Music plays in my head
+              <span id="time-container">0</span> seconds!
+            </p>
+            
+          </div>
+          <img
+            src="bw.jpg"
+            alt="komovsky photo"
+            class="portrait"
+          />
+        </div>
+      </section>
 
+      <section id="records">
+        <h2>Records</h2>
+        <details class="record">
+          <summary class="record-title">
+            <h3>Red gorge</h3>
+          </summary>
+          <img
+            src="Red_gorge_cover.jpg"
+            alt="Red gorge album cover"
+            class="record-image"
+          />
+          <p class="record-description">
+            My first album record with one idea and consept
+          </p>
+        </details>
+        
+      </section>
+
+      
+    </main>
+
+    <footer>Made with <span class="heart">♥</span> in Viseu</footer>
+  </body>
+  <script>
+    const timeContainer = document.getElementById("time-container");
+    const BIRTH_DAY = "28-03-1989";
+    const BIRTH_DAY_DATE = new Date(BIRTH_DAY);
+    const intlNumberFormatter = new Intl.NumberFormat("en-US");
+
+    setInterval(() => {
+      const now = new Date();
+      const difference = Math.floor(
+        (now.getTime() - BIRTH_DAY_DATE.getTime()) / 1000
+      );
+
+      timeContainer.innerText = intlNumberFormatter.format(difference);
+    }, 1000);
+  </script>
 </html>
