@@ -10,25 +10,26 @@
     <nav>
       <h2 id="logo" data-text="komovsky"><span>komovsky</span></h2>
       <ul class="navigation-items">
-        <li class="navigation-item"><a href="#about-me">About Me</a></li>
-        <li class="navigation-item"><a href="#records">Records</a></li>
-        <li class="navigation-item"><a href="#lives">Lives</a></li>
-        <li class="navigation-item"><a href="#mixes">Mixes</a></li>
-        <li class="navigation-item"><a href='/contact'>Contact</a></li>
+        <li class="navigation-item"><a href="#records" data-text="Records"><span>Records</span></a></li>
+        <li class="navigation-item"><a href="#lives" data-text="Lives"><span>Lives</span></a></li>
+        <li class="navigation-item"><a href="#mixes" data-text="Mixes"><span>Mixes</span></a></li>
+        <li class="navigation-item"><a href="/contact" data-text="Contact"><span>Contact</span></a></li>
       </ul>
     </nav>
 
-    
+    <div class="image-marquee">
+      <div class="marquee-track"></div>
+    </div>
+
     <main>
       <section id="about-me">
         <div class="about-me-container">
           <div class="about-me-text-container">
-            <h2>About Me</h2>
-            <img
+            <!--<img
             src="resources/bw.jpg"
             alt="komovsky photo"
             class="portrait"
-            />
+            />-->
             <p>
               My name is Kirill. And I like the world of sounds.   
             </br>
@@ -85,5 +86,27 @@
 
       timeContainer.innerText = intlNumberFormatter.format(difference);
     }, 1000);
+
+    const marqueeTrack = document.querySelector('.marquee-track');
+    const marqueeSource = 'resources/bw.jpg';
+    const itemCount = 24;
+
+    function createMarqueeSet() {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < itemCount; i += 1) {
+        const img = document.createElement('img');
+        img.className = 'marquee-item' + (i % 2 === 1 ? ' mirrored' : '');
+        img.src = marqueeSource;
+        img.alt = '';
+        fragment.appendChild(img);
+      }
+      return fragment;
+    }
+
+    marqueeTrack.appendChild(createMarqueeSet());
+    marqueeTrack.appendChild(createMarqueeSet());
+
+    const marqueeDistance = itemCount * 50;
+    marqueeTrack.style.setProperty('--marquee-distance', `${marqueeDistance}px`);
   </script>
 </html>
