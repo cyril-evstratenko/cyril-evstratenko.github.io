@@ -46,6 +46,8 @@ nav {
   display: flex;
   align-items: center;
   padding: var(--spacing-3) 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
 }
 
 .navigation-items {
@@ -55,6 +57,7 @@ nav {
   align-items: center;
   margin: 0;
   margin-left: auto;
+  flex-wrap: wrap;
 }
 
 .navigation-item {
@@ -79,23 +82,97 @@ nav {
   margin-right: var(--spacing-3);
 }
 
+.records-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  align-items: start;
+}
+
+.record {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.02);
+  padding: var(--spacing-3);
+  transition: all 0.25s ease;
+}
+
+.record[open] {
+  grid-column: 1 / -1;
+  padding: var(--spacing-4);
+}
+
 .record-image {
-  max-width: 300px;
-  float: right;            
-  margin: 0 0 15px 15px; 
+  display: block;
+  width: min(100%, 220px);
+  max-width: 220px;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.record-title {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  text-align: center;
+  cursor: pointer;
+}
+
+.record-title::-webkit-details-marker {
+  display: none;
 }
 
 .record-title h3 {
-  display: inline;
+  margin: 0;
+  display: block;
+  text-align: center;
 }
 
-details {
-  cursor: pointer;
+.record[open] .record-title {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+}
+
+.record[open] .record-image {
+  width: 180px;
+  max-width: 180px;
+  margin: 0;
+}
+
+.record-description {
+  margin-top: 0;
 }
 
 summary {
   /*list-style-image: url("https://www.svgrepo.com/show/38044/white-arrow-facing-the-right-direction-inside-a-square.svg");*/
-  
+}
+
+@media only screen and (max-width: 760px) {
+  .records-list {
+    grid-template-columns: 1fr;
+  }
+
+  .record[open] {
+    grid-column: auto;
+  }
+
+  .record[open] .record-title {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .record[open] .record-image {
+    margin: 0 auto;
+  }
 }
 
 footer {
@@ -169,20 +246,20 @@ a {
 
 @keyframes moveNav1 {
   0% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(-2px, 3px) rotate(-1deg); }
-  40% { transform: translate(3px, -2px) rotate(1deg); }
-  60% { transform: translate(-3px, -1px) rotate(-4deg); }
-  80% { transform: translate(2px, 7px) rotate(1deg); }
-  100% { transform: translate(-4px, -3px) rotate(-2deg); }
+  20% { transform: translate(-1px, 2px) rotate(-1deg); }
+  40% { transform: translate(2px, -1px) rotate(1deg); }
+  60% { transform: translate(-2px, -0.5px) rotate(-4deg); }
+  80% { transform: translate(1px, 3px) rotate(1deg); }
+  100% { transform: translate(-2px, -1.5px) rotate(-2deg); }
 }
 
 @keyframes moveNav2 {
   0% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(1px, -2px) rotate(1deg); }
-  40% { transform: translate(-2px, 3px) rotate(-1deg); }
-  60% { transform: translate(3px, 1px) rotate(5deg); }
-  80% { transform: translate(-1px, -3px) rotate(-1deg); }
-  100% { transform: translate(4px, 3px) rotate(2deg); }
+  20% { transform: translate(0.5px, -1px) rotate(1deg); }
+  40% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(1.5px, 1px) rotate(5deg); }
+  80% { transform: translate(-0.5px, -2px) rotate(-1deg); }
+  100% { transform: translate(2px, 1px) rotate(2deg); }
 }
 
 #logo {
@@ -215,29 +292,49 @@ a {
 /* 2-й слой */
 #logo::before {
   color: rgba(255, 0, 17, 0.8);
-  animation: moveLayer1 6s ease-in-out infinite alternate;
+  animation: moveLayer1 2s ease-in-out infinite alternate;
   z-index: 1;
 }
 
 /* 3-й слой */
 #logo::after {
   color: rgba(0, 255, 30, 0.8); 
-  animation: moveLayer2 7s ease-in-out infinite alternate;
+  animation: moveLayer2 3s ease-in-out infinite alternate;
   z-index: 2;
 }
 
 /* Анимации сдвига на 2-5 пикселей */
 @keyframes moveLayer1 {
   0% {transform: translate(0, 0);}
-  100% {transform: translate(-3px, -2px);}
+  100% {transform: translate(-2px, -1px);}
 }
 
 @keyframes moveLayer2 {
   0% {transform: translate(0, 0);}
-  100% {transform: translate(2px, 3px);}
+  100% {transform: translate(1.5px, 2px);}
 }
 
 @media only screen and (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navigation-items {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .navigation-item {
+    margin: 6px 8px;
+  }
+
+  #logo {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+
   .about-me-container {
     flex-direction: column;
   }
