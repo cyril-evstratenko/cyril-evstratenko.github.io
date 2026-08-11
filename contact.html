@@ -11,7 +11,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact</title>
-    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="styles/index.css" />
     
   </head>
   <body>
@@ -19,24 +19,52 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8CDWS4R"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <<nav>
-      <h2 id="logo">komovsky</h2>
+    <nav>
+      <h2 id="logo" data-text="komovsky"><span>komovsky</span></h2>
       <ul class="navigation-items">
-        <li class="navigation-item"><a href="#records">Records</a></li>
-        <li class="navigation-item"><a href="#lives">Lives</a></li>
-        <li class="navigation-item"><a href="#mixes">Mixes</a></li>
-        <li class="navigation-item"><a href='/contact'>Contact</a></li>
+        <li class="navigation-item"><a href="/#records" data-text="Records"><span>Records</span></a></li>
+        <li class="navigation-item"><a href="/#lives" data-text="Lives"><span>Lives</span></a></li>
+        <li class="navigation-item"><a href="/#mixes" data-text="Mixes"><span>Mixes</span></a></li>
+        
       </ul>
     </nav>
+
+    <div class="image-marquee">
+      <div class="marquee-track"></div>
+    </div>
+
     <main>
       <section id="contact">
         <h2>Contact</h2>
         <p>Have an interesting project or want to collaborate? I would love to hear about it!</p>
         <div>
-          <a href="https://soundcloud.com/komovsky">Write me in SoundCloud</a>
+          <p>Write me in <a href="https://soundcloud.com/komovsky" style="color: rgb(252, 164, 0); text-decoration: underline;">SoundCloud</a> or <a href="https://bandcamp.com/contact?b=2968910827&n=komovsky" style="color: rgb(116, 218, 225); text-decoration: underline;">Bandcamp</a>.</p>
           
         </div>
       </section>
     </main>
   </body>
+  <script>
+    const marqueeTrack = document.querySelector('.marquee-track');
+    const marqueeSource = 'resources/bw.jpg';
+    const itemCount = 24;
+
+    function createMarqueeSet() {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < itemCount; i += 1) {
+        const img = document.createElement('img');
+        img.className = 'marquee-item' + (i % 2 === 1 ? ' mirrored' : '');
+        img.src = marqueeSource;
+        img.alt = '';
+        fragment.appendChild(img);
+      }
+      return fragment;
+    }
+
+    marqueeTrack.appendChild(createMarqueeSet());
+    marqueeTrack.appendChild(createMarqueeSet());
+
+    const marqueeDistance = itemCount * 50;
+    marqueeTrack.style.setProperty('--marquee-distance', `${marqueeDistance}px`);
+  </script>
 </html>
