@@ -151,9 +151,7 @@ nav {
   margin-top: 0;
 }
 
-summary {
-  /*list-style-image: url("https://www.svgrepo.com/show/38044/white-arrow-facing-the-right-direction-inside-a-square.svg");*/
-}
+
 
 @media only screen and (max-width: 760px) {
   .records-list {
